@@ -1,6 +1,7 @@
 package com.expensetracker.controller;
 
 
+import com.expensetracker.dto.FinancialSummary;
 import com.expensetracker.entity.Transaction;
 import com.expensetracker.service.TransactionService;
 import org.springframework.web.bind.annotation.*;
@@ -43,5 +44,10 @@ public class TransactionController {
     @DeleteMapping("/{id}")
     public void deleteTransaction(@PathVariable Long id){
         transactionService.deleteTransaction(id);
+    }
+
+    @GetMapping("/summary")
+    public FinancialSummary getFinancialSummary() {
+        return transactionService.getFinancialSummary();
     }
 }
